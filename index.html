@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Task board</title>
+<main>
+  <h1>Task board</h1>
+  <form><label>Task <input name="title" maxlength="200" required></label> <button>Add</button></form>
+  <p role="status"></p>
+  <ul></ul>
+</main>
+<script>
+  const list = document.querySelector('ul')
+  const status = document.querySelector('[role=status]')
+  async function refresh() {
+    const response = await fetch('/tasks')
+    if (!response.ok) throw Error('Could not load tasks')
+    const tasks = await response.json()
+    list.replaceChildren(...tasks.map(task => {
+      const item = document.createElement('li')
+      const button = document.createElement('button')
+      button.textContent = task.done ? 'Undo' : 'Complete'
+      button.onclick = async () => {
+        try {
+          const response = await fetch(`/tasks/${task.id}/toggle`, { method: 'POST' })
+          if (!response.ok) throw Error('Could not update task')
+          await refresh()
+        } catch (error) { status.textContent = error.message }
+      }
+      item.append(document.createTextNode(`${task.done ? '✓ ' : ''}${task.title} `), button)
+      return item
+    }))
+  }
+  document.querySelector('form').onsubmit = async event => {
+    event.preventDefault()
+    try {
+      const input = event.target.elements.title
+      const response = await fetch('/tasks', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title: input.value })
+      })
+      if (!response.ok) throw Error('Could not add task')
+      input.value = ''
+      status.textContent = ''
+      await refresh()
+    } catch (error) { status.textContent = error.message }
+  }
+  refresh().catch(error => { status.textContent = error.message })
+</script>
+</html>

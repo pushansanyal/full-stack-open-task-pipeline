@@ -1,0 +1,14 @@
+{
+  "name": "task-pipeline",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "lint": "node --check server.js && node --check server.test.js",
+    "test": "node --test",
+    "build": "node --check server.js"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
