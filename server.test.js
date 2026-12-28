@@ -27,4 +27,6 @@ test('rejects invalid task input', async t => {
     method: 'POST', body: '{'
   })
   assert.equal(response.status, 400)
+  const missing = await fetch(`http://127.0.0.1:${server.address().port}/tasks/999/toggle`, { method: 'POST' })
+  assert.equal(missing.status, 404)
 })
