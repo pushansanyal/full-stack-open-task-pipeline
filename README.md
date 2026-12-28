@@ -9,3 +9,7 @@ Run `npm start` and open http://localhost:3000. Run `npm run lint`,
 The GitHub Actions pipeline checks pull requests and pushes to main.
 After successful checks on main, it triggers Render using the
 `RENDER_DEPLOY_HOOK` repository secret.
+
+Deployed service: https://full-stack-open-task-pipeline.onrender.com
+
+Health endpoint: https://full-stack-open-task-pipeline.onrender.com/health
